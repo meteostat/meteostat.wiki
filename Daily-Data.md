@@ -1,0 +1,1 @@
+Aggregated daily data is very useful when analyzing weather and climate over a longer period.
