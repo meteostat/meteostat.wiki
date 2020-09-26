@@ -1,0 +1,1 @@
+If you want to investigate the weather on a particular day the `Hourly` class is a perfect match.
