@@ -20,7 +20,7 @@ station = stations.fetch(limit = 1).to_dict('records')[0]
 print(station['name']['en'])
 ```
 
-`lat` and `lon` are used for specifying latitude and longitude, respectively. Keep in mind that the `fetch()` method returns a Pandas DataFrame. In most cases it makes sense to specify a `limit` when fetching weather stations.
+`lat` and `lon` are used for specifying latitude and longitude, respectively. Keep in mind that the `fetch()` method **returns a Pandas DataFrame**. In most cases it makes sense to specify a `limit` when fetching weather stations.
 
 ### Country & State
 Especially when calculating regional averages it makes sense to filter for administrative regions. Meteostat provides `country` (_ISO 3166-1 alpha-2_ code) and `region` (_ISO-3166-2_ code) filters. Let's pretend you want the total number of weather stations in Ontario, Canada:
