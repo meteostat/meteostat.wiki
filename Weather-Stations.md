@@ -73,6 +73,28 @@ station = stations.fetch().to_dict('records')[0]
 print(station['name']['en'])
 ```
 
+## Filter by Data Inventory
+In most cases a `Stations` query is followed by either a call to the `Daily` or `Hourly` class. In this case you will probably want to check first if the weather station(s) you are selecting did report any data in the time you are looking for. You can do so by passing a `daily` or `hourly` attribute to the `Stations` class that specifies a `datetime` which has to be present in the data inventory.
+
+**Important:** The inventory is based on a start and end date for both daily and hourly data. There are most certainly gaps in the time series which won't be considered by the inventory filters.
+
+Let's take the physical distance example and apply a daily inventory filter:
+
+```python
+# Import dependencies
+from meteostat import Stations
+from datetime import datetime
+
+# Filter by physical distance and daily data inventory
+stations = Stations(lat = 50, lon = 8, daily = datetime(2018, 1, 1))
+
+# Select one weather station and translate to Python dictionary
+station = stations.fetch(limit = 1).to_dict('records')[0]
+
+# Print English name of weather station
+print(station['name']['en'])
+```
+
 ## Fetching Weather Stations
 Meteostat provides multiple methods for fetching weather stations. After you have specified a query through the `Stations` class you can now either fetch a list of all stations in the result or get the total.
 
@@ -84,3 +106,23 @@ Similarly to `fetch()`, the `sample()` method returns a Pandas DataFrame of all 
 
 ### Count
 The `count()` method returns the total number of weather stations in the query result as an integer.
+
+## Data Structure
+Each weather station is represented by a Pandas DataFrame row which provides meta information about the station. These are the different columns:
+
+* `id`: The Meteostat ID of the weather station
+* `name`: Object containing the name of the weather stations in different languages
+* `country`: ISO 3166-1 alpha-2 country code of the weather station
+* `region`: The state or region of the weather station
+* `national`: The national ID of the weather station
+* `wmo`: The WMO ID of the weather station
+* `icao`: The ICAO ID of the weather station
+* `iata`: The IATA ID of the weather station
+* `latitude`: The latitude of the weather station
+* `longitude`: The longitude of the weather station
+* `elevation`: The elevation of the weather station in meters above sea level
+* `timezone`: The time zone of the weather station
+* `daily.start`: The first day on record for daily data
+* `daily.end`: The last day on record for daily data
+* `hourly.start`: The last day on record for hourly data
+* `hourly.end`: The first day on record for hourly data
