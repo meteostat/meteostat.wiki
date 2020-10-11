@@ -17,7 +17,7 @@ stations = Stations(lat = 50, lon = 8)
 station = stations.fetch(limit = 1).to_dict('records')[0]
 
 # Print English name of weather station
-print(station['name']['en'])
+print(station['name'])
 ```
 
 `lat` and `lon` are used for specifying latitude and longitude, respectively. Keep in mind that the `fetch()` method **returns a Pandas DataFrame**. In most cases it makes sense to specify a `limit` when fetching weather stations.
@@ -70,7 +70,7 @@ stations = Stations(id = '10637')
 station = stations.fetch().to_dict('records')[0]
 
 # Print English name of weather station 10637
-print(station['name']['en'])
+print(station['name'])
 ```
 
 ## Filter by Data Inventory
@@ -92,7 +92,7 @@ stations = Stations(lat = 50, lon = 8, daily = datetime(2018, 1, 1))
 station = stations.fetch(limit = 1).to_dict('records')[0]
 
 # Print English name of weather station
-print(station['name']['en'])
+print(station['name'])
 ```
 
 ## Fetching Weather Stations
@@ -111,7 +111,7 @@ The `count()` method returns the total number of weather stations in the query r
 Each weather station is represented by a Pandas DataFrame row which provides meta information about the station. These are the different columns:
 
 * `id`: The Meteostat ID of the weather station
-* `name`: Object containing the name of the weather stations in different languages
+* `name`: The English name of the weather station
 * `country`: ISO 3166-1 alpha-2 country code of the weather station
 * `region`: The state or region of the weather station
 * `national`: The national ID of the weather station
@@ -122,7 +122,7 @@ Each weather station is represented by a Pandas DataFrame row which provides met
 * `longitude`: The longitude of the weather station
 * `elevation`: The elevation of the weather station in meters above sea level
 * `timezone`: The time zone of the weather station
-* `daily.start`: The first day on record for daily data
-* `daily.end`: The last day on record for daily data
-* `hourly.start`: The last day on record for hourly data
-* `hourly.end`: The first day on record for hourly data
+* `hourly_start`: The first day on record for hourly data
+* `hourly_end`: The last day on record for hourly data
+* `daily_start`: The first day on record for daily data
+* `daily_end`: The last day on record for daily data
