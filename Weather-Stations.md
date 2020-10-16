@@ -73,6 +73,8 @@ station = stations.fetch().to_dict('records')[0]
 print(station['name'])
 ```
 
+Alternatively, you can also pass a list of identifiers to the `id`, `wmo` and `icao` parameter.
+
 ## Filter by Data Inventory
 In most cases a `Stations` query is followed by either a call to the `Daily` or `Hourly` class. In this case you will probably want to check first if the weather station(s) you are selecting did report any data in the time you are looking for. You can do so by passing a `daily` or `hourly` attribute to the `Stations` class that specifies a `datetime` which has to be present in the data inventory.
 
@@ -112,9 +114,8 @@ Each weather station is represented by a Pandas DataFrame row which provides met
 
 * `id`: The Meteostat ID of the weather station
 * `name`: The English name of the weather station
-* `country`: ISO 3166-1 alpha-2 country code of the weather station
-* `region`: The state or region of the weather station
-* `national`: The national ID of the weather station
+* `country`: The ISO 3166-1 alpha-2 country code of the weather station
+* `region`: The ISO 3166-2 state or region code of the weather station
 * `wmo`: The WMO ID of the weather station
 * `icao`: The ICAO ID of the weather station
 * `iata`: The IATA ID of the weather station
