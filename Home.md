@@ -4,4 +4,8 @@ The Meteostat Python library provides a simple API for accessing open weather an
 * [Weather Stations](https://github.com/meteostat/meteostat-python/wiki/Weather-Stations)
 * [Daily Data](https://github.com/meteostat/meteostat-python/wiki/Daily-Data)
 * [Hourly Data](https://github.com/meteostat/meteostat-python/wiki/Hourly-Data)
+* [Configuration](https://github.com/meteostat/meteostat-python/wiki/Configuration)
 * [Contributing](https://github.com/meteostat/meteostat-python/wiki/Contributing)
+
+## Stay Up To Date
+Follow Meteostat on [Twitter](https://twitter.com/meteost) and join our [Slack](https://join.slack.com/t/meteostat/shared_invite/zt-dxmjmqvp-kMvf6zBDlnihYpoZBcqhhg) channel for the latest news on the Meteostat Python library.
